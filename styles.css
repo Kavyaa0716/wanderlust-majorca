@@ -1,0 +1,508 @@
+/* Author: Kavyaa Ramesh */
+
+/* CSS Reset by Eric Meyer (v2.0) */
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote::before, blockquote::after,
+q::before, q::after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* Brand Colors */
+:root {
+  --yellow: #F6D64A;
+  --teal: #55BCD5;
+  --purple: #9B26B0;
+  --blue: #499BD2;
+  --dark-gray: #222222;
+  --light-gray: #EAEAEA;
+  --white: #FFFFFF;
+  --black: #000000;
+}
+
+/* Fonts */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--white);
+  color: var(--dark-gray);
+}
+
+header {
+  display: flex;
+  justify-content: space-around;
+  padding: 2rem;
+  background: linear-gradient(to bottom, #55BCD5, #FFFFFF); /* teal to white */
+
+}
+
+/* === LEFT SIDE: logo + h1 + p stacked === */
+header #logo,
+header h1,
+header p {
+  margin: 0;
+}
+
+
+
+#logo img {
+  width: 150px;
+  height: auto;
+  margin-right: 1rem;
+}
+
+/* Make text appear next to logo */
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #000;
+}
+
+header p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  margin-top: 0.3rem;
+  color: #222222;
+}
+
+
+
+/* === NAVIGATION STAYS ON RIGHT === */
+nav {
+  margin-left: auto;
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+nav li a {
+  text-decoration: none;
+  color: #000;
+  background: #fff;
+  padding: 0.4rem 1rem;
+  border: 1px solid #EAEAEA;
+  font-weight: 600;
+}
+
+nav li.active a {
+  background-color: #F6D64A;
+  border-color: #F6D64A;
+}
+
+#menu-toggle h2,
+#menu-toggle input,
+#menu-toggle label {
+  display: none;
+}
+
+/* === MAIN === */
+main {
+  padding: 2rem;
+}
+
+/* === INTRO SECTION === */
+#intro {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-content: center ;
+  justify-content: center;
+  gap: 2rem;
+  
+}
+
+
+#intro h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+#intro p {
+  max-width: 500px;
+  font-size: 1rem;
+}
+
+
+
+/* === IMAGE GRID === */
+#img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  flex: 1;
+}
+
+#img-grid picture {
+  grid-column: span 2;
+}
+
+#img-grid img,
+#img-grid picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+}
+
+/* === SKIP LINK === */
+#skip {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+#skip:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 1rem;
+  background: yellow;
+  display: block;
+}
+
+#plan {
+  background-color: #F6D64A; /* Yellow from brand */
+  padding: 2rem;
+}
+
+#plan h3 {
+  font-size: 1.5rem;
+  font-family: 'Montserrat', sans-serif;
+  color: #222;
+  margin-bottom: 1.5rem;
+}
+
+/* Grid for the icons */
+#plan > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+#plan section {
+  background-color: #55BCD5; /* Teal blue from brand */
+  border-radius: 6px;
+  text-align: center;
+  padding: 1rem;
+  height: 150px;
+  width: 180px;
+  border: 2px solid #ffffff;
+  transition: transform 0.2s ease;
+}
+
+#plan section:hover {
+  transform: translateY(-4px); /* Slight hover effect */
+}
+
+#plan h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+#plan img {
+  width: 100px;
+  height: auto;
+}
+
+#testimonials {
+    background: #FFFFFF;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+#testimonials h3 {
+    font-size: 2rem;
+    color: #222222;
+    margin-bottom: 40px;
+}
+
+#testimonials > div {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+#testimonials section {
+    max-width: 220px;
+    text-align: center;
+}
+
+#testimonials img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #EAEAEA;
+}
+
+#testimonials h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #000000;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+#testimonials p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: #555555;
+    margin-bottom: 8px;
+}
+
+#testimonials q {
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #222222;
+    quotes: "“" "”";
+    display: block;
+}
+
+#about {
+    background: #499BD2; /* Blue from branding */
+    padding: 60px 20px;
+    text-align: left;
+}
+
+#about h3 {
+    font-size: 2rem;
+    color: #000000; /* Black for title */
+    margin-bottom: 40px;
+}
+
+#about > div {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+#about section {
+    text-align: center;
+    max-width: 180px;
+}
+
+#about img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+}
+
+#about h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #000000; /* Black */
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+#about p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: #000000; /* Black */
+}
+
+/* Contact Section */
+#contact {
+    background: #FFFFFF;
+    padding: 60px 40px;
+    font-family: 'Montserrat', sans-serif;
+    color: #000000;
+}
+
+#contact h3 {
+    font-size: 2rem;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+#contact .form-required {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: #9B26B0; /* Purple for required */
+    margin-left: 10px;
+}
+
+#contact form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 20px;
+}
+
+/* Labels */
+#contact label,
+#contact legend {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #000000;
+    display: block;
+    margin-bottom: 10px;
+}
+
+#contact .required {
+    color: #9B26B0;
+}
+
+/* Inputs & Selects */
+#contact input[type="text"],
+#contact input[type="email"],
+#contact input[type="tel"],
+#contact select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid #9B26B0;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: #000000;
+    margin-bottom: 15px; 
+}
+
+#contact select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%239B26B0' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px 16px;
+}
+
+/* Radio Buttons */
+#contact fieldset {
+    border: none;
+    padding: 0;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.radio-input {
+    position: relative;
+    display: inline-block;
+}
+
+.radio-input input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.radio-control {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #9B26B0;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.radio-input input:checked + .radio-control {
+    background: #9B26B0;
+}
+
+.radio-label {
+    font-size: 1rem;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* Submit Button */
+#contact input[type="submit"] {
+    background: #9B26B0;
+    color: #FFFFFF;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-left: 290px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#contact input[type="submit"]:hover {
+    background: #7e1f8a;
+}
+
+/* Footer */
+footer {
+    background: #EAEAEA; /* Light Gray */
+    padding: 20px 40px;
+    font-size: 0.9rem;
+    color: #000000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    margin-left: 20px;
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
